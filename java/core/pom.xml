@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>shivm</groupId><artifactId>shivm-parent</artifactId><version>0.1.0</version></parent>
+  <artifactId>shivm-core</artifactId>
+  <dependencies>
+    <dependency><groupId>org.apache.jena</groupId><artifactId>jena-arq</artifactId></dependency>
+    <dependency><groupId>it.unimi.dsi</groupId><artifactId>fastutil</artifactId></dependency>
+    <!-- PIT experiment only: JUnit 5 (the PIT JUnit 5 plugin targets the 1.x platform) and the verifier as test oracle.
+         The verifier module does not depend on core, so this adds no cycle and no production dependency. -->
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.11.4</version><scope>test</scope></dependency>
+    <dependency><groupId>shivm</groupId><artifactId>shivm-verifier</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <profiles>
+    <profile>
+      <id>pit</id>
+      <properties><pit.router>COST</pit.router></properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <version>1.30.2</version>
+            <dependencies>
+              <dependency><groupId>org.pitest</groupId><artifactId>pitest-junit5-plugin</artifactId><version>1.2.3</version></dependency>
+            </dependencies>
+            <executions><execution><id>pit</id><phase>test</phase><goals><goal>mutationCoverage</goal></goals></execution></executions>
+            <configuration>
+              <targetClasses>
+                <param>shivm.shapes.ShapesModel*</param>
+                <param>shivm.shapes.PathNfa*</param>
+                <param>shivm.shapes.Path*</param>
+                <param>shivm.cert.Certificate*</param>
+                <param>shivm.shapes.RuntimeIndex*</param>
+              </targetClasses>
+              <targetTests><param>shivm.pit.*</param></targetTests>
+              <excludedMethods><param>checkBinding</param></excludedMethods>
+              <mutators><mutator>DEFAULTS</mutator></mutators>
+              <threads>6</threads>
+              <fullMutationMatrix>true</fullMutationMatrix>
+              <outputFormats><param>XML</param><param>HTML</param></outputFormats>
+              <timestampedReports>false</timestampedReports>
+              <timeoutConstant>20000</timeoutConstant>
+              <jvmArgs><value>-Xmx800m</value><value>-Dpit.fixtures=${pit.fixtures}</value><value>-Dpit.router=${pit.router}</value></jvmArgs>
+              <reportsDirectory>${pit.reports}</reportsDirectory>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

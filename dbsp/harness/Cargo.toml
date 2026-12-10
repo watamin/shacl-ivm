@@ -1,0 +1,39 @@
+[package]
+name = "shaclcirc"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = { version = "1.0.91" }
+arcstr = { version = "1.2.0" }
+paste = { version = "1.0.12" }
+derive_more = { version = "1.0.0", features = ["add", "not", "from"] }
+dbsp = { path = "/path/to/shacl-ivm/baselines/feldera/crates/dbsp", features = ["backend-mode"] }
+feldera-types = { path = "/path/to/shacl-ivm/baselines/feldera/crates/feldera-types" }
+feldera-sqllib = { path = "/path/to/shacl-ivm/baselines/feldera/crates/sqllib" }
+feldera-macros = { path = "/path/to/shacl-ivm/baselines/feldera/crates/feldera-macros" }
+serde = { version = "1.0.213", features = ["derive"] }
+compare = { version = "0.1.0" }
+size-of = { version = "0.1.7", package = "feldera-size-of" }
+serde_json = { version = "1.0.132", features = ["arbitrary_precision"] }
+rkyv = { version = "0.7.45", default-features = false, features = ["std", "size_64"] }
+erased-serde = { version = "0.3.31" }
+seq-macro = { version = "0.3.6" }
+hashbrown = "0.15"
+
+[target.'cfg(not(target_env = "msvc"))'.dependencies]
+tikv-jemallocator = { version = "0.6.0", features = ["unprefixed_malloc_on_supported_platforms"] }
+
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "shaclbench"
+path = "src/main.rs"
+
+[profile.release]
+debug = false
+opt-level = 3
+codegen-units = 16
