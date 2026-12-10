@@ -540,7 +540,7 @@ for r in ls:
                             num(r.get("heapMB_end")), r"\checkmark" if r.get("checkEqualsFull") else "\\texttimes"]) + r"\\")
 write("f6-longstream.tex", r"""\begin{table}[t]
 \centering
-\caption{Long streams ($b=2$). Time per batch (ms) over 200{,}000 batches. Cache: entries of the persistent conformance caches at the end (router off; --: no cache); heap: heap at the end (MB); check: final report equals recomputation.}
+\caption{Long streams ($b=2$, 200{,}000 batches). Time per measured batch (ms). Cache: entries of the persistent conformance caches at the end (router off; --: no cache); heap: heap at the end (MB); check: final report equals recomputation.}
 \label{tab:longstream}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
