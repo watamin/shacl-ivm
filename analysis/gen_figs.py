@@ -124,7 +124,7 @@ body = r"""\begin{figure*}[t]
 """ + "\n".join(pc) + "\n" + KEYC + r"""
 \end{loglogaxis}
 \end{tikzpicture}
-\caption{Efficiency at a glance. (a)~Mean time of Recompute (ours) over that of Ours per batch size ($b\ge3\cdot10^4$: median of three runs on longer streams with a larger hold-out); below the dashed line recomputation is faster. (b)~Mean time per batch of Ours and of DBSP in Feldera (eight workers only for $b\ge10^4$); the flat start of each DBSP curve is its fixed cost per step. (c)~Mean time per atomic update on nested samples of ERA and on LUBM with 10 to 200 universities. Panels come from separate runs and streams, so absolute times differ.}
+\caption{Efficiency. (a)~Recompute (ours) over Ours by batch size; below the dashed line recomputation is faster. (b)~Time per batch, Ours vs.\ DBSP; the flat start of each DBSP curve is its fixed cost per step. (c)~Time per atomic update by graph size (nested ERA samples; LUBM with 10 to 200 universities). Panels come from separate runs.}
 \label{fig:perf}
 \end{figure*}
 """

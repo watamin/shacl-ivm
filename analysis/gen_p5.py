@@ -137,7 +137,7 @@ if varmax:
     m("PFiveRouterMaxDev", f"{100*max(v[0] for v in varmax):.0f}")
 write("p5-router.tex", r"""\begin{table*}[t]
 \centering
-\caption{Router sensitivity: mean time per batch of each variant relative to the default router (default, no router and Recompute (ours): median of three runs; variants: one run), measured in a separate session, so absolute times differ from Tables~\ref{tab:breakeven} and~\ref{tab:oracle}. ewma: smoothing of the exponentially weighted averages (default 0.25); pre: period of searches while the seed rule recomputes (32); factor and period: exploration of the cover rule (4 and 32); no seed rule, no cover rule: one of the two rules disabled. Spread: (max$-$min)/median of the three default runs.}
+\caption{Router sensitivity (RQ5). Mean time per batch relative to the default router (default: ms). Ewma: smoothing (default 0.25); pre: period of searches while the seed rule recomputes (32); factor, period: exploration of the cover rule (4, 32); no seed rule, no cover rule: that rule disabled; spread: (max$-$min)/median of three default runs. Separate session, so absolute times differ from Tables~\ref{tab:breakeven} and~\ref{tab:oracle}.}
 \label{tab:router}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -181,7 +181,7 @@ if bpt:
     m("PFiveBptHi", f"{bpt[-1][0]:.0f}")
 write("p5-memory.tex", r"""\begin{table}[t]
 \centering
-\caption{Memory with the stable heap measurement (heap occupancy after the last of three full collections; median of three runs, $b=1$ streams or hourly Wikidata). Base: heap before loading (parsed stream and shapes); heap: heap after loading the graph, before initialization (state not included); B/triple: growth during loading per triple (dictionary, three indexes, statistics); state: growth during initialization (targets, owners, report).}
+\caption{Memory (RQ7). Stable heap (occupancy after the last of three full collections; $b=1$ streams or hourly Wikidata; median of three runs). Base: heap before loading (parsed stream and shapes); heap: after loading, before initialization; B/triple: growth per loaded triple (dictionary, three indexes, statistics); state: growth during initialization (targets, owners, report).}
 \label{tab:memory}
 \footnotesize
 \setlength{\tabcolsep}{3pt}

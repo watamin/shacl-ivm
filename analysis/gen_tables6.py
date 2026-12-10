@@ -196,7 +196,7 @@ if rows and rows[-1] == r"\midrule":
     rows.pop()
 write("f6-rq3-rq.tex", r"""\begin{table*}[t]
 \centering
-\caption{Time per batch of our method (ms; random streams, $b$ changed triples per batch). p50 and p99: one stream, median of 3 runs over the batches of \cref{sup:evaldetails} (p99 is the maximum for $b\ge10^3$); mean: five streams, with 95\% confidence interval. Non-empty: share of batches with a non-empty cover, and their mean time. Cover: mean owners per batch. Last three columns: means of the variants no router, shape-level and filter of \cref{M-sec:eval:setup} of the paper (one run).}
+\caption{Ours on random streams (RQ3). Time per batch (ms); $b$: changed triples per batch. p50, p99: one stream, median of three runs (p99 is the maximum for $b\ge10^3$); mean: five streams, with 95\% confidence interval. Non-empty: share of batches with a non-empty cover, and their mean time; cover: mean owners per batch; no router, shape-level, filter: variants of \cref{M-sec:eval:setup} (one run).}
 \label{tab:rq3ours}
 \footnotesize
 \begin{tabular}{@{}lrrrrrrrrrr@{}}
@@ -239,7 +239,7 @@ if rows and rows[-1] == r"\midrule":
     rows.pop()
 write("f6-rq3-base.tex", r"""\begin{table*}[t]
 \centering
-\caption{Mean time per batch (ms) on the batches of \cref{sup:evaldetails}. Ours and Recompute (ours): five streams, median of three runs each; other systems: one stream, median of three runs. Ratio: Recompute (ours) over Ours, with a 95\% nested percentile bootstrap interval (streams resampled, then runs within each stream; 10{,}000 resamples). ShaclSail decides whether the batch may commit and does not produce the report of an invalid graph. --: not run. ShaclSail rejects the CGMES shapes graph (a shape typed both \texttt{sh:NodeShape} and \texttt{sh:PropertyShape}) and was not run on DBpedia; pySHACL, at about 7~s per validation, was run on LUBM-S and ERA at $b=1$ and $1000$ (two batches each).}
+\caption{All systems on random streams (RQ3). Mean time per batch (ms); Ours and Recompute (ours): five streams, other systems: one stream (median of three runs each). Ratio: Recompute (ours) over Ours, with a 95\% nested bootstrap interval; --: not run (both in \cref{sup:evaldetails}).}
 \label{tab:rq3base}\label{tab:ci}
 \footnotesize
 \begin{tabular}{@{}lrrrrrrrrr@{}}
@@ -270,7 +270,7 @@ for w in RQ3W:
         rows.append(" & ".join([NAMES[w], num(b)] + [ms(p) for p in parts] + [ms(other), ms(tot)]) + r"\\")
 write("f6-split.tex", r"""\begin{table}[t]
 \centering
-\caption{Where the time of a batch goes (mean ms): applying the delta to the indexes, computing covers, re-evaluating covered owners (including recomputed shapes), and the rest (target deltas, router, report update).}
+\caption{Time breakdown per batch (RQ3). Mean ms. Delta: applying the delta to the indexes; cover: computing covers; owners: re-evaluating covered owners (including recomputed shapes); other: target deltas, router and report update.}
 \label{tab:split}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -302,7 +302,7 @@ for w, b, name in REAL:
                             ms(g("jena-full"))]) + r"\\")
 write("f6-real.tex", r"""\begin{table*}[t]
 \centering
-\caption{Real change streams: mean time per batch (ms) over whole streams after the same warm-up (Ours, no router and Recompute (ours): median of three runs; shape-level, filter and Jena: one run). $|\Delta|$: mean effective changed triples per batch; cover: mean owners re-evaluated per batch, including all targets of shapes the router recomputes. MicroGrid $b=1$, $b=100$: the hourly changes cut into shuffled batches of $b$ triples. Ratio: Recompute (ours) over Ours (below 1: recomputation faster). Jena (--) did not finish three Wikidata batches in 3~hours.}
+\caption{Real change streams: mean time per batch (ms). $|\Delta|$: changed triples per batch; cover: owners re-evaluated per batch; ratio: Recompute (ours) over Ours; --: not finished in 3~hours.}
 \label{tab:real}
 \footnotesize
 \setlength{\tabcolsep}{5.6pt}
@@ -339,7 +339,7 @@ if P11:
     macro("PElevStressRatioLo", f"{min(_ra):.1f}"); macro("PElevStressRatioHi", f"{max(_ra):.0f}")
 write("f6-rq4.tex", r"""\begin{table*}[t]
 \centering
-\caption{Stress scenarios ($b=10$), all variants: mean cover, owners whose result changed and precision (changed/covered), measured without the router so that no shape is recomputed wholesale, and mean time per batch in milliseconds. Every system runs on the same batches; Ours and Recompute (ours): median of three runs, the others one run. --: not run.}
+\caption{Stress scenarios, all variants (RQ6). $b=10$; mean time per batch (ms). Cover, changed: owners re-evaluated and changed per batch, precision: changed/cover (all without the router); ratio: Recompute (ours) over Ours; --: not run. Ours and Recompute (ours): median of three runs; others: one run.}
 \label{tab:rq4full}
 \footnotesize
 \resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrr@{}}
@@ -365,7 +365,7 @@ for s_ in ["chain-k1", "chain-k16", "chain-k64", "hub-k4", "hub-k16", "star-k1",
                             pct(rn.get("coverPrecision"), 0), ms(o), ms(rec), ratio(rec, o)]) + r"\\")
 write("f6-rq4c.tex", r"""\begin{table}[t]
 \centering
-\caption{Stress scenarios ($b=10$; same batches for all systems): graph size, targets, mean cover (owners re-evaluated per batch) and precision (share of covered owners whose results changed), both under no router, and mean time per batch (ms), Ours with the router; ratio: Recompute (ours) over Ours. All 13 scenarios in Table~\ref{S-tab:rq4full}.}
+\caption{Stress scenarios ($b=10$): mean time per batch (ms). Cover: owners re-evaluated per batch; prec.: share of them whose results changed (both without the router). All 13 scenarios in Table~\ref{S-tab:rq4full}.}
 \label{tab:rq4}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -399,7 +399,7 @@ for w in seen:
                                 ms(rq7.field("jena-full", w, b, "mean_ms"))]) + r"\\")
 write("f6-rq7.tex", r"""\begin{table}[t]
 \centering
-\caption{Scalability (data of \cref{M-fig:perf}c of the paper): time per batch (ms) of Ours (p50, mean, p99), Recompute (ours) and Jena (means); Table~\ref{tab:memory} gives memory. ERA-1m holds the same distinct triples as ERA in Table~\ref{M-tab:workloads} of the paper; its loaded size differs by 23 triples because the held-out sample differs (the Spanish ERA source file contains duplicate lines). Measured in a separate session from Table~\ref{tab:rq3base}.}
+\caption{Scalability (RQ7). Data of \cref{M-fig:perf}c: time per batch (ms) of Ours (p50, mean, p99), Recomp.\ and Jena (means). Separate session from Table~\ref{tab:rq3base}.}
 \label{tab:rq7}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -476,7 +476,7 @@ for b in (1, 10, 100, 1000):
                             ms(g(jf, "mean_ms")), r"\checkmark" if ok else "\\texttimes"]) + r"\\")
 write("f6-hybrid.tex", r"""\begin{table}[t]
 \centering
-\caption{Complete ERA shapes graph (maintained and delegated top shapes), time per batch in ms. Delegated shapes are revalidated by Jena after every batch (predicate filter off) or only when the batch touches a predicate they may read (predicate filter on, per top shape; unrelated to the filter variant). maint., deleg.: mean time of the maintained and of the delegated part; parts: delegated top shapes revalidated per batch; Jena: Jena alone validating the complete shapes graph. Check: final report equals recomputation.}
+\caption{Complete ERA shapes graph (RQ7). Time per batch (ms) with maintained and delegated top shapes; Jena revalidates delegated shapes after every batch (pred.\ filter off) or only when the batch touches a predicate they may read (on). Maint., deleg.: mean time of the maintained and delegated parts; parts: delegated top shapes revalidated per batch; Jena: Jena alone on the complete shapes graph; check: final report equals recomputation.}
 \label{tab:hybrid}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
@@ -540,7 +540,7 @@ for r in ls:
                             num(r.get("heapMB_end")), r"\checkmark" if r.get("checkEqualsFull") else "\\texttimes"]) + r"\\")
 write("f6-longstream.tex", r"""\begin{table}[t]
 \centering
-\caption{Long streams ($b=2$, 200{,}000 batches): time per batch (ms); cache: entries of the persistent conformance caches (\cref{sup:evaldetails}; router off) at the end; heap at the end (MB); check: final report equals recomputation.}
+\caption{Long streams ($b=2$). Time per batch (ms) over 200{,}000 batches. Cache: entries of the persistent conformance caches at the end (router off; --: no cache); heap: heap at the end (MB); check: final report equals recomputation.}
 \label{tab:longstream}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -576,7 +576,7 @@ for k, a in agg.items():
     prev = name
 write("f6-upshacl.tex", r"""\begin{table}[t]
 \centering
-\caption{UpSHACL on its published code ($b\ge100$; 20 batches per stream, totals; at $b\le10$ no violation is missed and 4 to 95 spurious results are reported). Shapes: the five LUBM shapes of Table~\ref{M-tab:workloads} of the paper; the LUBM shapes of the Re-SHACL and UpSHACL evaluations (three node shapes, six \sh{node} references); the maintained ERA shapes. New: violations introduced by the batches (from our maintained reports, which equal recomputation by pySHACL: last column, differences). Reported/missed: new violations in/absent from UpSHACL's report (all misses propagate through \sh{node} or qualified references). Resolved: violations removed by the batches; not identified: still reported or not revalidated. Spurious: reported results that do not hold in the updated graph.}
+\caption{UpSHACL outputs (RQ3). Totals over 20 batches per stream. New: violations the batches introduce; reported, missed: new violations in and absent from UpSHACL's report; resolved: violations the batches remove; not ident.: resolved but still reported or not revalidated; spurious: reported results that do not hold; diff.: differences between our reports and pySHACL's.}
 \label{tab:upshacl}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -612,7 +612,7 @@ MACROS["PEightGuardLo"] = f"{min(gr):.1f}" if gr else "--"
 MACROS["PEightGuardHi"] = num(round(max(gr))) if gr else "--"
 write("f6-shaclsail.tex", r"""\begin{table}[t]
 \centering
-\caption{RDF4J ShaclSail (mean ms per batch). Follow: the store follows the stream (rejected batches re-applied without validation); rejected: share of batches ShaclSail rejects. Valid store: the store starts from a conforming graph and every batch is submitted; ShaclSail commits it or rejects and drops it (at $b=1$ it rejects 8 to 21 of 300, at $b\ge100$ nearly all); guard: our maintained report used as the commit check (reject iff a batch adds a result), on OpenJDK 21 (guard$_{21}$) and on ShaclSail's OpenJDK 25 (guard$_{25}$); ratio: ShaclSail over the guard on JDK 25. Disagree: batches on which a guard decision differs from ShaclSail's. Valid store and guard were measured on the same batches; all columns come from a separate session from Table~\ref{tab:rq3base}.}
+\caption{ShaclSail transactions (RQ3). Mean ms per batch. Follow: the store follows the stream (rejected batches re-applied without validation); rejected: share of batches ShaclSail rejects. Valid store: the store starts conforming and ShaclSail commits or drops each batch; guard$_{21}$, guard$_{25}$: our report as commit check (reject iff a batch adds a result) on OpenJDK 21 and 25; ratio: ShaclSail over guard$_{25}$; disagree: batches on which the guard decides differently. Separate session from Table~\ref{tab:rq3base}.}
 \label{tab:shaclsail}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
