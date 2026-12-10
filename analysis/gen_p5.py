@@ -181,7 +181,7 @@ if bpt:
     m("PFiveBptHi", f"{bpt[-1][0]:.0f}")
 write("p5-memory.tex", r"""\begin{table}[t]
 \centering
-\caption{Memory with the stable heap measurement (heap occupancy after the last of three full collections; median of three runs, $b=1$ streams or hourly Wikidata). Base: heap before loading (parsed stream and shapes); B/triple: growth during loading per triple (dictionary, three indexes, statistics); state: growth during initialization (targets, owners, report).}
+\caption{Memory with the stable heap measurement (heap occupancy after the last of three full collections; median of three runs, $b=1$ streams or hourly Wikidata). Base: heap before loading (parsed stream and shapes); heap: heap after loading the graph, before initialization (state not included); B/triple: growth during loading per triple (dictionary, three indexes, statistics); state: growth during initialization (targets, owners, report).}
 \label{tab:memory}
 \footnotesize
 \setlength{\tabcolsep}{3pt}

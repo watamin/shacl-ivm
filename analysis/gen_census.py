@@ -52,7 +52,7 @@ Distinct shapes & -- & %s & %.1f\%% & %s & %s & %s & %s\\
 \end{table}
 """ % (n(int(S0["filesParsed"])), int(S0["publishers"]), "\n".join(out), line("Total", tot),
        n(int(SD["top"])), float(SD["pooledIvmPct"]), n(int(SD["ivmNonPredPath"])), n(int(SD["ivmRef"])), n(int(SD["delegate"])), n(int(SD["reject"])))
-open(os.path.join(T, "rq2full.tex"), "w").write(body.replace("\\label{tab:rq2}", "\\label{tab:rq2full}").replace("Applicability census (RQ2)", "Applicability census per collection (RQ2)"))
+open(os.path.join(T, "rq2full.tex"), "w").write(body.replace("\\label{tab:rq2}", "\\label{tab:rq2full}").replace("Applicability census (RQ2)", "Applicability census per collection (RQ2)").replace("files from %d collections. Comp.:" % int(S0["publishers"]), "files from %d collections. Maint.: share of the top shapes maintained; Comp.:" % int(S0["publishers"])).replace(" (canonical content hash).}", " (canonical content hash; --: not applicable).}"))
 body = body.replace("\n".join(out), "\n".join(outM)).replace(" (canonical content hash).}", r". All collections in Table~\ref{S-tab:rq2full}.}")
 open(os.path.join(T, "rq2.tex"), "w").write(body)
 mac = {"NumFiles": n(int(S0["filesParsed"])), "NumPublishers": str(int(S0["publishers"])), "NumTopShapes": n(int(S0["top"])),

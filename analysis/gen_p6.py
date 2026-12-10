@@ -133,11 +133,11 @@ drss = [medrep(fd, "feldera-dbsp", w, b)["rssAfterInitMB"] for w in G3 for b in 
 oheap = [medrep(fo, "shivm", w, b)["heapMB_afterInit"] for w in G3 for b in BS]
 orss = [medrep(fo, "shivm", w, b)["peakRssMB_afterInit"] for w in G3 for b in BS]
 m("PSixDbspRssLo", num(min(drss)))
-m("PSixDbspRssHi", f"{max(drss)/1024:.1f}")
+m("PSixDbspRssHi", f"{max(drss)/1000:.1f}")
 m("PSixOursHeapLo", num(min(oheap)))
 m("PSixOursHeapHi", num(max(oheap)))
-m("PSixOursRssLo", f"{min(orss)/1024:.1f}")
-m("PSixOursRssHi", f"{max(orss)/1024:.1f}")
+m("PSixOursRssLo", f"{min(orss)/1000:.1f}")
+m("PSixOursRssHi", f"{max(orss)/1000:.1f}")
 
 # stress scenarios: P8 campaign (optimized translation; DBSP 1 worker x3 + 8 workers x1, Ours x3)
 ps, ps8 = jsonl("p8-dbspstress.jsonl"), jsonl("p8-dbspstress-w8.jsonl")
@@ -165,7 +165,7 @@ pschk = jsonl("p8-dbspstress-check.jsonl")
 print("  stress checks equal:", all(r.get("checkEqualsOurs") for r in pschk), len(pschk))
 write("p6-feldera.tex", r"""\begin{table*}[t]
 \centering
-\caption{Generic IVM: the shapes translated to SQL with recursive views and maintained by DBSP (Feldera), against our method, both measured on the same streams (median of three runs), with the optimized translation of \cref{sup:evaldetails}. Mean time per batch (ms) with one and eight DBSP workers (eight only for $b\ge10^4$); ratio: DBSP over Ours; empty: DBSP time of a step without changes; init (ms); memory after initialization (MB; ours: JVM heap and process RSS, DBSP: process RSS) and DBSP peak RSS. One-off circuit compilation is not included. Stress scenarios ($b=10$): two consecutive sessions with the same binaries and core pinning, both systems on the same 180 batches after 20 warm-up batches (star-k2: 30 batches, one run each).}
+\caption{Generic incremental view maintenance (IVM): the shapes translated to SQL with recursive views and maintained by DBSP (Feldera), against our method, both measured on the same streams (median of three runs), with the optimized translation of \cref{sup:evaldetails}. Mean time per batch (ms) with one and eight DBSP workers (eight only for $b\ge10^4$ and the stress scenarios); ratio: DBSP over Ours; empty: DBSP time of a step without changes; init (ms); memory after initialization (MB; ours: JVM heap and process RSS, DBSP: process RSS) and DBSP peak RSS. One-off circuit compilation is not included. Stress scenarios ($b=10$): measured separately, both systems on the same batches (star-k2: one run each).}
 \label{tab:feldera}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -219,7 +219,7 @@ o, n, r = rest[("dbpedia1000", 100000)]
 m("PSixDbpHundredOurs", ms(o)); m("PSixDbpHundredNoR", ms(n)); m("PSixDbpHundredRec", ms(r))
 write("p6-breakeven.tex", r"""\begin{table}[t]
 \centering
-\caption{Large batches on long streams (400{,}000 held-out triples; 10 measured batches at $b=10^4$, 12 at $3\cdot10^4$ and $10^5$; three runs each, median of the mean time per batch in ms, every system on the same batches after the same warm-up; every first run passed the end-of-stream check). Ours routes each touched shape to owner replacement or recomputation (router of \cref{M-sec:maint:router} of the paper); no router always replaces owners. Ratio: Recompute (ours) over Ours. vs best: Ours over the better of the two routes. Rec.\ shapes: shapes recomputed per batch / maintained top shapes.}
+\caption{Large batches on long streams (400{,}000 held-out triples; 10 measured batches at $b=10^4$, 12 at $3\cdot10^4$ and $10^5$; three runs each, median of the mean time per batch in ms, every system on the same batches after the same warm-up; the end-of-stream check passed). Ours routes each touched shape to owner replacement or recomputation (router of \cref{M-sec:maint:router} of the paper); no router always replaces owners. Ratio: Recompute (ours) over Ours. vs best: Ours over the better of the two routes. Rec.\ shapes: shapes recomputed per batch / maintained top shapes.}
 \label{tab:breakeven}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -283,7 +283,7 @@ for r in pb:
             m("PSixHierNoSubCover", num(round(st.median(cz))))
 write("p6-hier.tex", r"""\begin{table*}[t]
 \centering
-\caption{Wikidata with the real class hierarchy: the graph of the day plus the upward \texttt{wdt:P279} closure of every class it uses (fetched from the Wikidata Query Service, edges of edited items excluded; each edge also as \texttt{rdfs:subClassOf}). QSE shapes with \sh{nodeKind} corrected. Mean time per batch (ms) on the whole stream after the same warm-up for every system (Ours and no router: median of three runs; Recompute (ours): three runs, one for QSE); ratio: Recompute (ours) over Ours; cover and changed: mean owners per batch; check: report equal to recomputation at the end of the stream.}
+\caption{Wikidata with the real class hierarchy: the graph of the day plus the upward \texttt{wdt:P279} closure of every class it uses (fetched from the Wikidata Query Service, edges of edited items excluded; each edge also as \texttt{rdfs:subClassOf}). QSE shapes with \sh{nodeKind} corrected. Mean time per batch (ms) on the whole stream after the same warm-up for every system (Ours and no router: median of three runs; Recompute (ours): median of three runs, one run for QSE); ratio: Recompute (ours) over Ours; cover and changed: mean owners per batch; check: report equal to recomputation at the end of the stream.}
 \label{tab:hier}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -383,7 +383,7 @@ m("PSevKnowsWorst", f"{kworst:.1f}"); m("PSevKnowsNoRWorst", num(round(kworstnr)
 m("PSevKnowsRecShare", f"{100*kn.field('shivm', 'knows-n1000000', 10, 'meanRecomputedShapes'):.0f}")
 write("p7-knows.tex", r"""\begin{table}[t]
 \centering
-\caption{Empty covers, large searches: path \texttt{ex:knows*} from 100 target nodes in a separate component; batches of 10 edit \ex{knows} edges inside a strongly connected component of $n$ nodes (ring plus two random out-edges per node), so every cover is empty. Mean time per batch (ms); Ours and Recompute (ours): median of three runs on the same batches after 20 warm-up batches; configs: configurations visited by the backward searches per batch; routed: share of updates the router routes to recomputation; over Recomp.: no router and Ours over Recompute (ours). Every check passed.}
+\caption{Empty covers, large searches: path \texttt{ex:knows*} from 100 target nodes in a separate component; batches of 10 edit \ex{knows} edges inside a strongly connected component of $n$ nodes (ring plus two random out-edges per node), so every cover is empty. Mean time per batch (ms); Ours and Recompute (ours): median of three runs on the same batches; configs: configurations visited by the backward searches per batch; routed: share of updates the router routes to recomputation; over Recomp.: no router and Ours over Recompute (ours). Every check passed.}
 \label{tab:knows}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -474,7 +474,7 @@ if P9 and os.path.exists(os.path.join(RES, "p9-gc.jsonl")):
             rat.append(a / c); rss_s.append(st.median(r["peakRssMB_afterInit"] for r in se)); rss_p.append(st.median(r["peakRssMB_afterInit"] for r in pa))
             print(f"  {w} b={b}: serial {a:.4g} parallel8 {c:.4g} ({a/c:.2f}) RSS {rss_s[-1]} vs {rss_p[-1]}")
     m("PNineGcLo", f"{min(rat):.2f}"); m("PNineGcHi", f"{max(rat):.2f}")
-    m("PNineRssSerialLo", f"{min(rss_s)/1024:.1f}"); m("PNineRssSerialHi", f"{max(rss_s)/1024:.1f}")
+    m("PNineRssSerialLo", f"{min(rss_s)/1000:.1f}"); m("PNineRssSerialHi", f"{max(rss_s)/1000:.1f}")
     ld = [r["load_s"] for r in jsonl("p9-rq3.jsonl") if r["system"] == "shivm" and lab(r)["w"] in G3]
     m("PNineLoadLo", f"{min(ld):.1f}"); m("PNineLoadHi", f"{max(ld):.1f}")
 
@@ -592,7 +592,7 @@ if P11:
     if rows:
         write("p11-oracle.tex", r"""\begin{table}[t]
 \centering
-\caption{The router against a per-batch oracle that takes, for each batch, the faster of owner replacement (no router) and recomputation on the same batches, each batch's latency being the median over the runs of that system (three runs; one for no router on the stress and \ex{knows} scenarios and for recomputation of Wikidata (QSE) with the hierarchy). Mean ms per batch; Ours: median of three runs. Ours/or.\ and best/or.: the router and the better route over the oracle. The oracle is not a lower bound: the router chooses per shape, the oracle per batch.}
+\caption{The router against a per-batch oracle that takes, for each batch, the faster of owner replacement (no router) and recomputation on the same batches, each batch's latency being the median over the runs of that system (three runs; one for no router on the stress and \ex{knows} scenarios and for recomputation of Wikidata (QSE) with the hierarchy). Mean ms per batch; Ours: median of three runs. Ours/or.\ and best/or.: the router and the better route over the oracle. The oracle is not a lower bound: the router chooses per shape, the oracle per batch. As means of per-batch medians, no router and Recomp.\ may differ slightly from Table~\ref{M-tab:real} of the paper and Tables~\ref{tab:hier} and~\ref{tab:knows}.}
 \label{tab:oracle}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -670,7 +670,7 @@ if PSHAPE_ROWS:
     rows = [" & ".join([name] + c + PSHAPE_ROUTER.get(name, ["--", "--", "--"])) + r"\\" for name, c in PSHAPE_ROWS]
     write("p10-pshape.tex", r"""\begin{table}[t]
 \centering
-\caption{Owner granularity: one owner per top shape and focus node (owner; our method) against split owners (a node shape's own components and one part per \sh{property} child; a covered owner re-evaluates only the parts whose cover contains the change). Mean ms per batch on the same batches. Router off: median of three runs; owners: owners re-evaluated per batch (the cover also counts targets that leave, which are removed without evaluation); parts: parts re-evaluated per owner. Router on: owner median of three runs, split one run on real streams. Reports equal recomputation in every checked run.}
+\caption{Owner granularity: one owner per top shape and focus node (owner; our method) against split owners (a node shape's own components and one part per \sh{property} child; a covered owner re-evaluates only the parts whose cover contains the change). Mean ms per batch on the same batches. Router off: separate session (owner thus differs from no router elsewhere), median of three runs; gain: owner over split; owners: owners re-evaluated per batch (the cover also counts targets that leave, which are removed without evaluation); parts: parts re-evaluated per owner. Router on: owner median of three runs, split one run on real streams. Reports equal recomputation in every checked run.}
 \label{tab:pshape}\label{tab:pshaperouter}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
