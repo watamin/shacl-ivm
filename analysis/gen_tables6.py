@@ -302,7 +302,7 @@ for w, b, name in REAL:
                             ms(g("jena-full"))]) + r"\\")
 write("f6-real.tex", r"""\begin{table*}[t]
 \centering
-\caption{Real change streams: mean time per batch (ms). $|\Delta|$: changed triples per batch; cover: owners re-evaluated per batch; ratio: Recompute (ours) over Ours; --: not finished in 3~hours.}
+\caption{Real change streams: mean time per batch (ms). $|\Delta|$: changed triples per batch; cover: owners re-evaluated per batch; ratio: Recompute (ours) over Ours; --: not finished in 3~hours. MicroGrid $b=1$, $b=100$: the hourly changes cut into shuffled batches of $b$ triples.}
 \label{tab:real}
 \footnotesize
 \setlength{\tabcolsep}{5.6pt}
